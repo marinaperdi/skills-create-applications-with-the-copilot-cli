@@ -6,6 +6,9 @@
 // - subtraction
 // - multiplication
 // - division
+// - modulo
+// - exponentiation (power)
+// - square root
 
 const args = process.argv.slice(2);
 
@@ -15,14 +18,30 @@ function showHelp() {
   node src/calculator.js subtract 5 2   # subtraction (3)
   node src/calculator.js multiply 3 4   # multiplication (12)
   node src/calculator.js divide 8 2     # division (4)
+  node src/calculator.js mod 10 3       # modulo (1)
+  node src/calculator.js pow 2 8        # exponentiation (256)
+  node src/calculator.js sqrt 9         # square root (3)
   node src/calculator.js "2+3*4"       # evaluate simple expression
 
-Supported operations: addition, subtraction, multiplication, division
+Supported operations: addition, subtraction, multiplication, division, modulo, power, square root
 `);
 }
 
 function isNumber(n) {
   return !isNaN(n) && isFinite(n);
+}
+
+function squareRoot(n) {
+  n = Number(n);
+  if (!isNumber(n)) {
+    console.error('Error: operand must be a valid number.');
+    process.exit(2);
+  }
+  if (n < 0) {
+    console.error('Error: square root of negative number is not supported for real results.');
+    process.exit(3);
+  }
+  return Math.sqrt(n);
 }
 
 function computeSubcommand(op, a, b) {
@@ -46,6 +65,14 @@ function computeSubcommand(op, a, b) {
         process.exit(3);
       }
       return a / b;
+    case 'mod':
+      if (b === 0) {
+        console.error('Error: Modulo by zero is not allowed.');
+        process.exit(3);
+      }
+      return a % b;
+    case 'pow':
+      return Math.pow(a, b);
     default:
       console.error('Unknown operation:', op);
       process.exit(2);
@@ -88,9 +115,20 @@ if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
 }
 
 const sub = args[0].toLowerCase();
-const subcommands = ['add', 'subtract', 'multiply', 'divide'];
+const subcommands = ['add', 'subtract', 'multiply', 'divide', 'mod', 'pow', 'sqrt'];
 
 if (subcommands.includes(sub)) {
+  if (sub === 'sqrt') {
+    if (args.length < 2) {
+      console.error('Error: one numeric operand is required for sqrt.');
+      showHelp();
+      process.exit(2);
+    }
+    const result = squareRoot(args[1]);
+    console.log(result);
+    process.exit(0);
+  }
+
   if (args.length < 3) {
     console.error('Error: two numeric operands are required for the subcommand.');
     showHelp();
