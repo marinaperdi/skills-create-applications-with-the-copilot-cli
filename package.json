@@ -1,0 +1,16 @@
+{
+  "name": "skills-create-applications-with-the-copilot-cli",
+  "version": "1.0.0",
+  "description": "Calculator CLI for basic math operations",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest --color"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "chalk": "^5.6.2",
+    "jest": "^29.7.0"
+  }
+}
