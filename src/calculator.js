@@ -113,7 +113,11 @@ function evalExpression(expr) {
     }
     return result;
   } catch (err) {
-    const e = new Error('Failed to evaluate expression: ' + err.message);
+    if (err && typeof err.exitCode === 'number') {
+      // preserve exit code for known errors
+      throw err;
+    }
+    const e = new Error('Failed to evaluate expression: ' + (err && err.message ? err.message : err));
     e.exitCode = 2;
     throw e;
   }
